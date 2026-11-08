@@ -1,0 +1,8 @@
+# LF everywhere, so a Windows checkout cannot hand a store a file that differs
+# byte-for-byte from the one that was tested.
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.jpg binary
+*.zip binary
+*.mmdb binary

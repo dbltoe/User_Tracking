@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User Tracking v3.0.0 - Read Me</title>
+<style>
+body { font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #222; background: #fff; margin: 0; padding: 24px; max-width: 860px; }
+h1 { font-size: 26px; line-height: 1.25; margin: 0 0 4px; }
+h2 { font-size: 20px; line-height: 1.3; margin: 32px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+h3 { font-size: 16px; line-height: 1.3; margin: 20px 0 6px; }
+code, pre { font-family: Consolas, Menlo, monospace; font-size: 13px; }
+pre { background: #f5f5f5; padding: 10px; overflow-x: auto; }
+code { background: #f5f5f5; padding: 1px 4px; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; }
+th, td { text-align: left; vertical-align: top; padding: 6px 8px; border: 1px solid #ddd; }
+th { background: #f0f0f0; }
+.toc { columns: 2; column-gap: 24px; padding-left: 20px; }
+.note { background: #fff8e1; border-left: 4px solid #f0b400; padding: 8px 12px; margin: 12px 0; }
+.version { color: #555; }
+</style>
+</head>
+<body>
+
+<h1>User Tracking</h1>
+<p class="version">Version 3.0.0 | Zen Cart 1.5.8 through 3.0.0 | PHP 7.4 through 8.5</p>
+
+<ol class="toc">
+  <li><a href="#overview">What it does</a></li>
+  <li><a href="#requirements">Requirements</a></li>
+  <li><a href="#install">Installing</a></li>
+  <li><a href="#moving">Moving from v1.5.x</a></li>
+  <li><a href="#using">Tools &gt; User Tracking</a></li>
+  <li><a href="#settings">Settings</a></li>
+  <li><a href="#countries">Showing countries</a></li>
+  <li><a href="#privacy">Privacy</a></li>
+  <li><a href="#templates">Templates</a></li>
+  <li><a href="#developers">For developers</a></li>
+  <li><a href="#troubleshooting">Troubleshooting</a></li>
+  <li><a href="#uninstall">Uninstalling</a></li>
+  <li><a href="#support">Support, credits and license</a></li>
+</ol>
+
+<h2 id="overview">1. What it does</h2>
+<p>User Tracking records every page view in your store and shows them under <b>Tools &gt; User Tracking</b>, grouped into visits: who it was (a customer's name, or Guest), the IP address and its country, where they came from, every page they looked at and when, how long they stayed, and what is in their cart right now. You can step back through earlier days, hide spiders, search, and flag visits whose addresses contain text you name (attack probes in search terms, for instance).</p>
+<p>It's an encapsulated plugin: everything lives in <code>zc_plugins/UserTracking/</code>, and no Zen Cart or template file is edited.</p>
+
+<h2 id="requirements">2. Requirements</h2>
+<ul>
+  <li>Zen Cart 1.5.8 through 3.0.0, on any PHP that release supports (7.4 through 8.5).</li>
+  <li>A template whose <code>common/tpl_main_page.php</code> still has Zen Cart's <code>NOTIFY_FOOTER_END</code> line. template_default and responsive_classic do; see <a href="#templates">Templates</a>.</li>
+  <li>For countries: a free country database file. Optional. See <a href="#countries">Showing countries</a>.</li>
+</ul>
+
+<h2 id="install">3. Installing</h2>
+<ol>
+  <li>Upload the <code>zc_plugins/UserTracking</code> folder into your store's <code>zc_plugins</code> folder.</li>
+  <li>In the admin, go to <b>Modules &gt; Plugin Manager</b>, select <b>User Tracking</b> and click <b>Install</b>.</li>
+  <li>Open <b>Configuration &gt; User Tracking</b> (or the <b>Settings</b> button in Plugin Manager) and put your own IP address in <b>Exclude These IP Addresses</b>, so your own clicks aren't recorded.</li>
+  <li>Browse your store, then open <b>Tools &gt; User Tracking</b>.</li>
+</ol>
+
+<h2 id="moving">4. Moving from v1.5.x</h2>
+<p>Your settings, admin menu entries (and the admin profiles that use them) and every recorded visit carry over. The visits table is widened in place so IPv6 addresses and long host names fit, and gains an id, the visitor's browser, an admin flag and indexes. On a large table that step can take a minute.</p>
+<div class="note">Back up your database first, as for any upgrade.</div>
+<p>Delete the old files <b>before</b> you click Install. If any are left, Plugin Manager refuses to install and lists them. <code>YOUR_ADMIN</code> is your admin folder's name.</p>
+<pre>includes/auto_loaders/config.user_tracking.php
+includes/classes/observers/class.user_tracking.php
+includes/extra_datafiles/user_tracking_database_tables.php
+includes/functions/extra_functions/user_tracking.php      (very old versions only)
+
+YOUR_ADMIN/user_tracking.php
+YOUR_ADMIN/user_tracking_config.php                       (very old versions only)
+YOUR_ADMIN/includes/auto_loaders/config.user_tracking.php
+YOUR_ADMIN/includes/auto_loaders/config.user_tracking_install.php
+YOUR_ADMIN/includes/init_includes/init_user_tracking.php
+YOUR_ADMIN/includes/classes/box_ut.php
+YOUR_ADMIN/includes/classes/table_block_ut.php
+YOUR_ADMIN/includes/classes/table_block-old.php
+YOUR_ADMIN/includes/extra_datafiles/user_tracking_database_tables.php
+YOUR_ADMIN/includes/languages/english/user_tracking.php
+YOUR_ADMIN/includes/languages/english/extra_definitions/user_tracking.php
+YOUR_ADMIN/includes/languages/farsi/user_tracking.php
+YOUR_ADMIN/includes/languages/farsi/extra_definitions/user_tracking.php
+YOUR_ADMIN/includes/installers/user_tracking/             (the whole folder)
+YOUR_ADMIN/includes/geoip.inc
+YOUR_ADMIN/includes/GeoIP.dat
+YOUR_ADMIN/images/flags/                                  (the whole folder, if nothing else uses it)</pre>
+<p>If you added <code>&lt;?php $zco_notifier-&gt;notify('NOTIFY_FOOTER_END'); ?&gt;</code> to your template or <code>NOTIFY_ADMIN_FOOTER_END</code> to the admin footer for an old Zen Cart, leave them: Zen Cart 1.5.8 and later have both lines already, so check your file doesn't now fire the footer twice.</p>
+<p>Two old defaults change by themselves, only if you never changed them: the WHOIS link (the old one stopped working years ago) and the "your IP" placeholder in the excluded addresses.</p>
+
+<h2 id="using">5. Tools &gt; User Tracking</h2>
+<ul>
+  <li><b>Previous Day / Today / Next Day</b>, or pick a date. Days run midnight to midnight in your server's time zone.</li>
+  <li><b>Spiders</b>: visits with no session, hidden by default and listed once per IP address. Nearly all are spiders, but with Force Cookie Use on, a person's first page has no session either.</li>
+  <li><b>Admin Clicks</b>: admin visits are marked Admin and can be hidden.</li>
+  <li><b>Filter Words</b>: List All, Hide Matches (visits that asked for any filter word), or Only Matches. A matching visit is marked Filter Word.</li>
+  <li><b>Minimum Clicks</b> hides short visits; the search box matches an IP address, name, host, URL or page title.</li>
+  <li><b>View Clicks</b> opens a visit's pages, oldest first. Storefront addresses are links.</li>
+  <li><b>Cart</b> shows what is in the cart now, while the visitor's session lasts.</li>
+  <li><b>Delete</b> removes one visit; <b>Purge Old Records</b> and <b>Delete Records From Excluded IPs</b> are at the bottom. Each depends on the delete settings.</li>
+</ul>
+<p>The filters are part of the page address, so a view can be bookmarked.</p>
+
+<h2 id="settings">6. Settings</h2>
+<p>Configuration &gt; User Tracking.</p>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>What it does</th></tr>
+  <tr><td>Record Storefront Visits?</td><td>true</td><td>Turn recording on or off. Recorded visits stay either way.</td></tr>
+  <tr><td>Record Admin Clicks?</td><td>true</td><td>Record admin page views as well.</td></tr>
+  <tr><td>Exclude These IP Addresses</td><td>(empty)</td><td>Never record these addresses, separated by commas. IPv6 works.</td></tr>
+  <tr><td>Visits to Record</td><td>1</td><td>1 everyone; 2 only visitors with a session; 3 everyone but spiders. Zen Cart spots spiders only when Configuration &gt; Sessions &gt; Prevent Spider Sessions is True <b>and</b> Force Cookie Use is False; otherwise 3 records them too. With Force Cookie Use on, nobody has a session on their first page, so 2 misses first clicks (and every spider).</td></tr>
+  <tr><td>Show the Category With a Product?</td><td>true</td><td>Record a product view as "Category - Product".</td></tr>
+  <tr><td>Filter Words</td><td>common attack probes (union select, &lt;script, ../, etc/passwd)</td><td>Text that marks a visit when it's in the address of a page the visitor opened. Only pages Zen Cart shows are recorded, so a request that ends at Page Not Found, or for a file outside Zen Cart such as <code>wp-login.php</code>, never appears.</td></tr>
+  <tr><td>Sessions Listed per Day</td><td>50</td><td>The most visits listed for one day, most recent first.</td></tr>
+  <tr><td>WHOIS Link</td><td>https://www.whois.com/whois/</td><td>Where an IP address links to; the address is added to the end. Empty for no link.</td></tr>
+  <tr><td>Country Database File</td><td>includes/user_tracking/country.mmdb</td><td>See <a href="#countries">Showing countries</a>. Empty for no countries.</td></tr>
+  <tr><td>Allow Every Delete?</td><td>true</td><td>When true, every delete button works and the three below are ignored.</td></tr>
+  <tr><td>Allow Purge Old Records? / Allow Deleting a Session? / Allow Deleting Excluded IP Records?</td><td>false</td><td>Each delete on its own, when the setting above is false.</td></tr>
+  <tr><td>Keep Records For (Number) and (Unit)</td><td>3, days</td><td>How much history Purge Old Records keeps.</td></tr>
+  <tr><td>Purge Automatically?</td><td>false</td><td>Delete older records as visitors browse (about one page view in a hundred does it). No cron job needed.</td></tr>
+  <tr><td>Delete Visit Records on Uninstall?</td><td>false</td><td>Keep the visits when you uninstall, so a re-install carries on.</td></tr>
+</table>
+
+<h2 id="countries">7. Showing countries</h2>
+<p>Countries come from a country database file in the MaxMind DB (<code>.mmdb</code>) format, which you put on your server. Two free ones work:</p>
+<ul>
+  <li><b>DB-IP IP to Country Lite</b>: no account needed, updated monthly, free under the Creative Commons Attribution 4.0 license (credit: <a href="https://db-ip.com">IP Geolocation by DB-IP</a>). Download the MMDB file from <a href="https://db-ip.com/db/download/ip-to-country-lite">db-ip.com/db/download/ip-to-country-lite</a>.</li>
+  <li><b>MaxMind GeoLite2 Country</b>: needs a free MaxMind account; download the GeoLite2-Country database (GZIP or .mmdb).</li>
+</ul>
+<ol>
+  <li>Unzip the download (it is usually a <code>.gz</code>) to get the <code>.mmdb</code> file.</li>
+  <li>Upload it as <code>includes/user_tracking/country.mmdb</code> under your store's folder, creating the <code>user_tracking</code> folder. Or put it anywhere and set Country Database File to its path.</li>
+  <li>Open Tools &gt; User Tracking. Each IP address now shows its country, with a flag where your browser has flag characters (Windows shows the two-letter code instead).</li>
+</ol>
+<p>Replace the file now and then (monthly is plenty). Addresses on private networks, and ones the database doesn't know, show Unknown. The old <code>GeoIP.dat</code> can't be used: MaxMind retired that format in 2019, and it never knew IPv6.</p>
+
+<h2 id="privacy">8. Privacy</h2>
+<p>User Tracking stores IP addresses, the pages people visit, where they came from and their browser. In many places that is personal data. Say so in your privacy notice, keep only as much history as you need (Keep Records For, Purge Automatically?), and exclude your own staff's addresses.</p>
+
+<h2 id="templates">9. Templates</h2>
+<p>Visits are recorded when your template's <code>common/tpl_main_page.php</code> fires Zen Cart's <code>NOTIFY_FOOTER_END</code>, as template_default and responsive_classic do. If Tools &gt; User Tracking stays empty while Record Storefront Visits? is true, your template's copy of that file may have lost the line. Add it back near the end of the file, after the footer:</p>
+<pre>&lt;?php $zco_notifier-&gt;notify('NOTIFY_FOOTER_END', $current_page); ?&gt;</pre>
+
+<h2 id="developers">10. For developers</h2>
+<p>Add-ons can attach to these notifiers. The record hooks fire on the storefront and in the admin; the rest on Tools &gt; User Tracking.</p>
+<table>
+  <tr><th>Notifier</th><th>Parameters</th></tr>
+  <tr><td><code>NOTIFY_USER_TRACKING_RECORD</code></td><td>p2 = &amp;$record (array: customer_id, full_name, session_id, ip_address, time, last_page_url, referer_url, page_desc, host, user_agent, is_admin); p3 = &amp;$skip (set true to record nothing)</td></tr>
+  <tr><td><code>NOTIFY_USER_TRACKING_RECORDED</code></td><td>p1 = ['record' =&gt; ..., 'id' =&gt; tracking_id]</td></tr>
+  <tr><td><code>NOTIFY_ADMIN_USER_TRACKING_ACTION</code></td><td>p1 = ['action' =&gt; POSTed action]; p2 = &amp;$handled</td></tr>
+  <tr><td><code>NOTIFY_ADMIN_USER_TRACKING_SESSIONS</code></td><td>p1 = ['day' =&gt; timestamp]; p2 = &amp;$sessions (grouped, filtered and sorted, before the limit)</td></tr>
+  <tr><td><code>NOTIFY_ADMIN_USER_TRACKING_COUNTRY</code></td><td>p1 = ['ip' =&gt; address]; p2 = &amp;$country (null or ['iso' =&gt; 'US', 'name' =&gt; ...])</td></tr>
+  <tr><td><code>NOTIFY_ADMIN_USER_TRACKING_PAGE_TOP</code></td><td>p1 = ['day' =&gt; timestamp]; p2 = &amp;$html, printed above the list</td></tr>
+  <tr><td><code>NOTIFY_ADMIN_USER_TRACKING_SESSION_EXTRA</code></td><td>p1 = the session; p2 = &amp;$html, printed in its Action cell</td></tr>
+  <tr><td><code>NOTIFY_ADMIN_USER_TRACKING_FILTERS</code></td><td>p1 = the page's view (its GET filters); p2 = &amp;$html, printed inside the filter form. Register your own GET fields with <code>AdminRequestSanitizer</code> and read them yourself.</td></tr>
+</table>
+<p>Through <code>NOTIFY_ADMIN_USER_TRACKING_SESSIONS</code> an add-on may also set a session's <code>'badges'</code> (HTML printed after the visitor's name) and a click's <code>'extra'</code> (HTML printed after that page's title). These are printed as given, so escape what you put in them.</p>
+<p>The table is <code>TABLE_USER_TRACKING</code> (<code>user_tracking</code> with your prefix); its key is <code>tracking_id</code>.</p>
+
+<h2 id="troubleshooting">11. Troubleshooting</h2>
+<ul>
+  <li><b>Install refused, naming files</b>: delete the listed v1.5.x files, then Install again.</li>
+  <li><b>Nothing recorded</b>: check Record Storefront Visits?, that your own address isn't excluded, and <a href="#templates">Templates</a>.</li>
+  <li><b>Countries say the file is missing or can't be read</b>: check the path in Country Database File, and that you uploaded the unzipped <code>.mmdb</code>, not the <code>.gz</code> or a <code>.csv</code>.</li>
+  <li><b>The table is large</b>: lower Keep Records For and turn on Purge Automatically?.</li>
+  <li>Anything else: look in your store's <code>logs/</code> folder for a <code>myDEBUG</code> file from the time it happened.</li>
+</ul>
+
+<h2 id="uninstall">12. Uninstalling</h2>
+<p>Modules &gt; Plugin Manager &gt; User Tracking &gt; Uninstall removes the settings and menu entries. The recorded visits stay unless Delete Visit Records on Uninstall? is true. Then delete the <code>zc_plugins/UserTracking</code> folder, and the country file if you added one.</p>
+
+<h2 id="support">13. Support, credits and license</h2>
+<p>User Tracking began in 2004 with Dave Kennelly and was carried on by JeffD, Woodymon, reza, knuckle-101, corseter and, from 2013 to 2021, mc12345678, with help from DrByte, torvista, bislewl, BlessIsaacola and Nitroedge. Version 3.0.0, the encapsulated rebuild, is by My Zen Cart Host (dbltoe).</p>
+<p>Released under the GNU General Public License, version 2: see <code>LICENSE</code> or <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">gnu.org</a>. Country data, when you add it, is under its own license (DB-IP Lite: CC BY 4.0).</p>
+
+</body>
+</html>

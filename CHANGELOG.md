@@ -1,0 +1,36 @@
+# Changelog
+
+## v3.0.0 (2026-11-08)
+
+Rebuilt as an encapsulated plugin for Zen Cart 1.5.8 through 3.0.0 and PHP 7.4 through 8.5. There are no core or template files to edit.
+
+### Moving from v1.5.x
+- Settings, admin menu entries (and the admin profiles that use them) and every recorded visit carry over.
+- The visits table is widened in place: full IPv6 addresses, host names up to 255 characters (upstream GitHub issues 3 and 8), an id, the visitor's browser, an admin flag, indexes, and InnoDB.
+- Admin clicks recorded by v1.5.x are marked as admin.
+- Delete the old files first. Plugin Manager refuses to install while any remain and lists them.
+
+### Security
+- Fixed SQL injection in the delete-session action.
+- Every recorded value (names, addresses, referrers, page titles) is escaped on the admin page.
+- Shopping carts are read with Zen Cart's own Who's Online code instead of swapping the admin's session by hand.
+- Removed the version checker that called zen-cart.com from every admin page.
+
+### Countries
+- Countries now come from a MaxMind DB (.mmdb) country file you upload: DB-IP IP to Country Lite (free, no account) or MaxMind GeoLite2 Country. IPv6 addresses work too.
+- The 2017 GeoIP.dat, geoip.inc and 200 flag images are gone; flags are drawn as characters.
+
+### New
+- Search by IP, name, host or URL; a date picker; bookmarkable views.
+- Purge Automatically?, Delete Visit Records on Uninstall?, and the visitor's browser.
+- Visits without a session are listed one per IP address and labeled honestly ("No Session (Usually a Spider)").
+- Hooks for add-ons on the storefront and the admin page.
+
+### Fixed
+- PHP 8 warnings and deprecations, including `zen_get_categories_name()` and a missing `NAVBAR_TITLE`.
+- Admin clicks are recorded only when Record Admin Clicks? is on.
+- Setting descriptions now say when Visits to Record = 3 can't tell spiders apart (Force Cookie Use on).
+
+## v1.5.10 and earlier
+
+By mc12345678 and others; see Zen Cart Plugins Library listing 159.
