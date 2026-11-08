@@ -16,7 +16,7 @@
  * @license  GNU General Public License v2.0 (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
  */
 
-$utPluginDir = 'zc_plugins/UserTracking/v3.0.0/';
+$utPluginDir = 'zc_plugins/UserTracking/v3.0.1/';
 $utReadmeUrl = (defined('DIR_WS_CATALOG') ? DIR_WS_CATALOG : '/') . $utPluginDir . 'readme.html';
 $utGithubUrl = 'https://github.com/dbltoe/User_Tracking';
 $utForumUrl = '';
@@ -61,7 +61,7 @@ $utLinks = '<div style="margin:10px 0 0;padding:0 0 0 ' . $utGap . '">'
     . '</div>';
 
 return [
-    'pluginVersion' => 'v3.0.0',
+    'pluginVersion' => 'v3.0.1',
     'pluginName' => 'User Tracking',
     'pluginDescription' =>
         'Records every visit to your store, click by click, and shows it under Tools > User Tracking: '

@@ -10,7 +10,7 @@ Visits are recorded when your template's `common/tpl_main_page.php` fires Zen Ca
 
 ## Translations
 
-The admin text is one array file: `zc_plugins/UserTracking/v3.0.0/admin/includes/languages/english/extra_definitions/lang.user_tracking.php`. Copy it to the same path under your language's folder name (for example `spanish`) and translate the values. Keep the final `return $define;` line. Any key you leave out falls back to English on every Zen Cart release, including 1.5.8 and 2.0, which have no fallback of their own.
+The admin text is one array file: `zc_plugins/UserTracking/v3.0.1/admin/includes/languages/english/extra_definitions/lang.user_tracking.php`. Copy it to the same path under your language's folder name (for example `spanish`) and translate the values. Keep the final `return $define;` line. Any key you leave out falls back to English on every Zen Cart release, including 1.5.8 and 2.0, which have no fallback of their own.
 
 ## Hooks for add-ons
 

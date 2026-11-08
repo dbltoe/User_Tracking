@@ -128,16 +128,27 @@ class zcObserverUserTracking extends base
             $name = (string)zen_get_products_name($productsId);
             $desc = $desc !== '' && $name !== '' ? $desc . ' - ' . $name : ($name !== '' ? $name : $desc);
         }
-        if ($desc === '') {
-            if (defined('HEADING_TITLE')) {
-                $desc = (string)HEADING_TITLE;
-            } elseif (defined('NAVBAR_TITLE')) {
-                $desc = (string)NAVBAR_TITLE;
-            } else {
-                $desc = $pageBase;
+        // The page's own title, skipping any that is defined but empty (some
+        // templates blank HEADING_TITLE on the home page); then the page name,
+        // with the store's own "Home" label for the main page.
+        foreach (['HEADING_TITLE', 'NAVBAR_TITLE'] as $constant) {
+            if ($desc !== '') {
+                break;
+            }
+            if (defined($constant)) {
+                $desc = self::plain((string)constant($constant));
             }
         }
-        // Language files may carry markup or entities; the column is plain text.
-        return html_entity_decode(strip_tags($desc), ENT_QUOTES, 'UTF-8');
+        if ($desc === '') {
+            $isHome = $pageBase === '' || $pageBase === 'index';
+            $desc = $isHome ? (defined('HEADER_TITLE_CATALOG') ? self::plain((string)HEADER_TITLE_CATALOG) : 'Home') : $pageBase;
+        }
+        return self::plain($desc);
+    }
+
+    /** Language files may carry markup or entities; the column is plain text. */
+    protected static function plain(string $s): string
+    {
+        return trim(html_entity_decode(strip_tags($s), ENT_QUOTES, 'UTF-8'));
     }
 }

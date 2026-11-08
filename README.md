@@ -2,7 +2,7 @@
 
 Records every visit to your store, click by click, and shows it under **Tools > User Tracking**: who came (a customer's name, or Guest), the IP address and its country, where they came from, each page they looked at and when, how long they stayed, and what is in their cart now.
 
-Version 3.0.0 is an encapsulated rebuild of the long-running User Tracking add-on (Plugins Library listing 159, last released as v1.5.10 in 2021). It installs from Plugin Manager, edits no core or template file, and upgrades a v1.5.x store in place, keeping its settings, menu entries and recorded visits.
+Version 3 is an encapsulated rebuild of the long-running User Tracking add-on (Plugins Library listing 159, last released as v1.5.10 in 2021). It installs from Plugin Manager, edits no core or template file, and upgrades a v1.5.x store in place, keeping its settings, menu entries and recorded visits.
 
 - Zen Cart 1.5.8 through 3.0.0
 - PHP 7.4 through 8.5

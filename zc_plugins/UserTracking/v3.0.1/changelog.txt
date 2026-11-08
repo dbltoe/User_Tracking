@@ -1,5 +1,8 @@
 User Tracking
 
+v3.0.1
+- A page whose heading is defined but empty (the home page on some templates) is now recorded with its navbar title, or Home, instead of a blank title.
+
 v3.0.0
 - Rebuilt as an encapsulated plugin for Zen Cart 1.5.8 through 3.0.0 and PHP 7.4 through 8.5. No core or template files to edit.
 - Settings, admin menu entries and every recorded visit carry over from v1.5.x. Delete the old files first; the Plugin Manager names any it finds.

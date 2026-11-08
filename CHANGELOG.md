@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.0.1 (2026-11-08)
+
+### Fixed
+- A page whose heading is defined but empty (the home page on some templates, such as Bootstrap 5 children) was recorded with a blank page title. It now falls back to the navbar title, then to the store's Home label (or the page name).
+
 ## v3.0.0 (2026-11-08)
 
 Rebuilt as an encapsulated plugin for Zen Cart 1.5.8 through 3.0.0 and PHP 7.4 through 8.5. There are no core or template files to edit.
