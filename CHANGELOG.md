@@ -1,5 +1,13 @@
 # Changelog
 
+## v3.0.2 (2026-11-11)
+
+- **License: GNU General Public License, version 3** (was version 2).
+- **readme.html is replaced by README.md.** The ReadMe button in Plugin Manager opens it inside the admin, for superusers only, in its own window (`index.php?cmd=user_tracking_readme`); it is no longer a public file under `zc_plugins/`. The same README.md is at the root of the download.
+- Nothing changes on the storefront, in Tools > User Tracking or in the settings.
+
+Upgrading: put the v3.0.2 folder beside the old one and click **Upgrade** in Admin > Modules > Plugin Manager. Your settings and recorded visits are kept.
+
 ## v3.0.1 (2026-11-08)
 
 ### Fixed
@@ -38,4 +46,4 @@ Rebuilt as an encapsulated plugin for Zen Cart 1.5.8 through 3.0.0 and PHP 7.4 t
 
 ## v1.5.10 and earlier
 
-By mc12345678 and others; see Zen Cart Plugins Library listing 159.
+See Zen Cart Plugins Library listing 159.
