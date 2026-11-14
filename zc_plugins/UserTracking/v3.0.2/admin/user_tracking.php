@@ -26,7 +26,7 @@
  *   'clicks'[n]['extra'] => html printed after that page's title
  *
  * @package  UserTracking
- * @license  https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License v3.0
+ * @license  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License v2.0
  */
 
 // Reached only as admin/index.php?cmd=user_tracking, and index.php loads the

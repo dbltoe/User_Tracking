@@ -9,7 +9,7 @@
  * before it loads plugin extra_datafiles. Scoped to this page only.
  *
  * @package  UserTracking
- * @license  https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License v3.0
+ * @license  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License v2.0
  */
 
 if (!defined('IS_ADMIN_FLAG')) {

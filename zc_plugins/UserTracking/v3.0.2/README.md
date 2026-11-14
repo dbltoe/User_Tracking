@@ -1,6 +1,6 @@
 # User Tracking
 
-Version 3.0.2 · Zen Cart 1.5.8 through 3.0.0 · PHP 7.4 through 8.5 · GPL v3 · by My Zen Cart Host (dbltoe)
+Version 3.0.2 · Zen Cart 1.5.8 through 3.0.0 · PHP 7.4 through 8.5 · GPL v2 · by My Zen Cart Host (dbltoe)
 
 Records every visit to your store, click by click: who came, where from, what they looked at, how long they stayed and what is in their cart now.
 
@@ -170,10 +170,10 @@ The download also has a `docs` folder: `INSTALL.md` (installing, moving from v1.
 
 ## Changelog
 
-See `CHANGELOG.md`. Version 3.0.2 moves the plugin to the GNU General Public License, version 3, and replaces readme.html with this guide, opened from the ReadMe button in Plugin Manager.
+See `CHANGELOG.md`. Version 3.0.2 replaces readme.html with this guide, opened from the ReadMe button in Plugin Manager.
 
 ## License
 
-User Tracking is free software under the GNU General Public License, version 3 (https://www.gnu.org/licenses/gpl-3.0.html); the full text is in `LICENSE`. Copyright © 2026 My Zen Cart Host (dbltoe).
+User Tracking is free software under the GNU General Public License, version 2 (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html); the full text is in `LICENSE`. Copyright © 2026 My Zen Cart Host (dbltoe).
 
 Country data, when you add it, is under its own license (DB-IP Lite: CC BY 4.0; GeoLite2: MaxMind's GeoLite2 EULA).
