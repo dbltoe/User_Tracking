@@ -168,6 +168,13 @@ Modules > Plugin Manager > User Tracking > Uninstall removes the settings and me
 
 The download also has a `docs` folder: `INSTALL.md` (installing, moving from v1.5.x, uninstalling), `CONFIGURATION.md` (every setting, and showing countries), `CUSTOMIZING.md` (templates, translations, hooks for add-ons) and `COMPATIBILITY.md` (what was tested where).
 
+## Donations
+
+This plugin is free. If it has saved you time or money, a donation is always welcome.
+
+- Donate to JEANDRET, who maintains this plugin: https://myzencartzone.com/index.php?main_page=page&id=215
+- Donate to Zen Cart, the free, open-source software this plugin runs on: https://www.zen-cart.com/donate
+
 ## Changelog
 
 See `CHANGELOG.md`. Version 3.0.2 replaces readme.html with this guide, opened from the ReadMe button in Plugin Manager.
