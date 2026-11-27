@@ -181,6 +181,6 @@ See `CHANGELOG.md`. Version 3.0.2 replaces readme.html with this guide, opened f
 
 ## License
 
-User Tracking is free software under the GNU General Public License, version 2 (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html); the full text is in `LICENSE`. Copyright © 2026 My Zen Cart Host (dbltoe).
+User Tracking is free software under the GNU General Public License, version 2 (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html); the full text is in `LICENSE`. Copyright © 2026 myZenCartZone.com (dbltoe).
 
 Country data, when you add it, is under its own license (DB-IP Lite: CC BY 4.0; GeoLite2: MaxMind's GeoLite2 EULA).
