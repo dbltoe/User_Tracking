@@ -1,6 +1,6 @@
 # User Tracking
 
-Version 3.0.2 · Zen Cart 1.5.8 through 3.0.0 · PHP 7.4 through 8.5 · GPL v2 · by My Zen Cart Host (dbltoe)
+Version 3.0.2 · Zen Cart 1.5.8 through 3.0.0 · PHP 7.4 through 8.5 · GPL v2 · by myZenCartZone.com (dbltoe)
 
 Records every visit to your store, click by click: who came, where from, what they looked at, how long they stayed and what is in their cart now.
 

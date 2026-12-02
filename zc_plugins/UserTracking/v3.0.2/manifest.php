@@ -81,7 +81,7 @@ return [
         . 'who came, where from, what they looked at, how long they stayed and what is in their cart now. '
         . 'Upgrades v1.5.x in place, keeping your settings and visit history.'
         . $utLinks,
-    'pluginAuthor' => 'My Zen Cart Host (dbltoe)',
+    'pluginAuthor' => 'myZenCartZone.com (dbltoe)',
     // The Plugins Library listing (Plugin ID) of User Tracking.
     'pluginId' => 159,
     'zcVersions' => ['v158', 'v200', 'v210', 'v220', 'v230', 'v300'],
