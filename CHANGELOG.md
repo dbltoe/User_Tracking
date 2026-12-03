@@ -3,7 +3,8 @@
 ## v3.0.2 (2026-11-11)
 
 - **readme.html is replaced by README.md.** The ReadMe button in Plugin Manager opens it inside the admin, for superusers only, in its own window (`index.php?cmd=user_tracking_readme`); it is no longer a public file under `zc_plugins/`. The same README.md is at the root of the download.
-- Nothing changes on the storefront, in Tools > User Tracking or in the settings.
+- **Fixed: a damaged or out-of-date visits table no longer cuts off the page.** Zen Cart stops a page on any database error, so a failed insert ended every storefront page at the footer with "WARNING: An Error occurred" and broke every admin page, Plugin Manager included. The visit is now skipped and the page served as normal. One warning, at most every 10 minutes, with a note in `logs/user_tracking_storage_error.log`, says how to repair it: in Plugin Manager, **Uninstall**, then **Install** (the recorded visits are kept unless Delete Visit Records on Uninstall? is true).
+- Nothing else changes on the storefront, in Tools > User Tracking or in the settings.
 
 Upgrading: put the v3.0.2 folder beside the old one and click **Upgrade** in Admin > Modules > Plugin Manager. Your settings and recorded visits are kept.
 

@@ -99,14 +99,25 @@ class zcObserverUserTracking extends base
             return;
         }
 
+        // A damaged table must not cost the shopper the page: failOpen() keeps
+        // core from dying on the error and notes it instead.
         UserTrackingCore::defineTables();
-        $db->perform(TABLE_USER_TRACKING, UserTrackingCore::performArray($record));
-        $this->notify('NOTIFY_USER_TRACKING_RECORDED', ['record' => $record, 'id' => (int)$db->Insert_ID()]);
+        $id = 0;
+        $recorded = UserTrackingCore::failOpen($db, static function () use ($db, $record, &$id): void {
+            $db->perform(TABLE_USER_TRACKING, UserTrackingCore::performArray($record));
+            $id = (int)$db->Insert_ID();
+        });
+        if (!$recorded) {
+            return;
+        }
+        $this->notify('NOTIFY_USER_TRACKING_RECORDED', ['record' => $record, 'id' => $id]);
 
         // Like PHP's own session garbage collection: one view in a hundred
         // trims the table, so no scheduler is needed.
         if (UserTrackingCore::isOn('USER_TRACKING_AUTO_PURGE') && random_int(1, UserTrackingCore::AUTO_PURGE_ODDS) === 1) {
-            UserTrackingCore::purge($db, time());
+            UserTrackingCore::failOpen($db, static function () use ($db): void {
+                UserTrackingCore::purge($db, time());
+            });
         }
     }
 

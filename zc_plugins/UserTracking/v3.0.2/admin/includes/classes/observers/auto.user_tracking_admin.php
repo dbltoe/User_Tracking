@@ -80,9 +80,18 @@ class zcObserverUserTrackingAdmin extends base
             return;
         }
 
+        // A damaged table must not take down every admin page (Plugin Manager,
+        // where it's repaired, included): failOpen() notes the error instead.
         UserTrackingCore::defineTables();
-        $db->perform(TABLE_USER_TRACKING, UserTrackingCore::performArray($record));
-        $this->notify('NOTIFY_USER_TRACKING_RECORDED', ['record' => $record, 'id' => (int)$db->Insert_ID()]);
+        $id = 0;
+        $recorded = UserTrackingCore::failOpen($db, static function () use ($db, $record, &$id): void {
+            $db->perform(TABLE_USER_TRACKING, UserTrackingCore::performArray($record));
+            $id = (int)$db->Insert_ID();
+        });
+        if (!$recorded) {
+            return;
+        }
+        $this->notify('NOTIFY_USER_TRACKING_RECORDED', ['record' => $record, 'id' => $id]);
     }
 
     /** The page heading, the configuration group's title, or the page name. */

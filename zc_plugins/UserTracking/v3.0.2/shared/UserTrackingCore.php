@@ -32,6 +32,10 @@ class UserTrackingCore
     /** The prefix that groups a session-less visit (a spider, usually) by IP in the admin list. */
     public const NO_SESSION_PREFIX = 'nosession:';
 
+    /** The logs-folder note of a visit that couldn't be recorded, and how often it may be rewritten. */
+    public const STORAGE_NOTE = 'user_tracking_storage_error.log';
+    public const STORAGE_NOTE_SECONDS = 600;
+
     /** The old WHOIS default, dead for years; an upgrade replaces it only if the owner never changed it. */
     public const LEGACY_WHOIS_URL = 'http://www.dnsstuff.com/tools/whois.ch?ip=';
     public const DEFAULT_WHOIS_URL = 'https://www.whois.com/whois/';
@@ -201,6 +205,81 @@ class UserTrackingCore
         self::defineTables();
         $db->Execute("DELETE FROM " . TABLE_USER_TRACKING . " WHERE time_entry < " . (int)$cutoff);
         return method_exists($db, 'affectedRows') ? (int)$db->affectedRows() : 0;
+    }
+
+    /**
+     * Run recording work (the insert, the auto purge) so that a failed query
+     * never costs anyone the page.
+     *
+     * Core's queryFactory answers an SQL error with "An Error occurred" and
+     * die() through a fatal E_USER_ERROR, which no try/catch can stop, so a
+     * damaged or outdated user_tracking table would cut off every storefront
+     * page at the footer and every admin page, Plugin Manager included. For
+     * this work that's switched off: a failed query just leaves its error
+     * number, the work is abandoned, and storageFailed() notes it. Core's
+     * own switch and error fields are put back afterwards.
+     *
+     * @param queryFactory $db
+     * @return bool true when every query in $work succeeded
+     */
+    public static function failOpen($db, callable $work): bool
+    {
+        $die = $db->dieOnErrors;
+        $number = $db->error_number;
+        $text = $db->error_text;
+        $db->dieOnErrors = false;
+        $db->error_number = 0;
+        $db->error_text = '';
+        $failed = '';
+        try {
+            $work();
+        } catch (\Throwable $e) {
+            $failed = get_class($e) . ': ' . $e->getMessage();
+        } finally {
+            $db->dieOnErrors = $die;
+        }
+        if ($failed === '' && (int)$db->error_number !== 0) {
+            $failed = 'MySQL error ' . (int)$db->error_number . ': ' . (string)$db->error_text;
+        }
+        $db->error_number = $number;
+        $db->error_text = $text;
+        if ($failed === '') {
+            return true;
+        }
+        self::storageFailed($failed);
+        return false;
+    }
+
+    /**
+     * A visit couldn't be recorded: note it in the logs folder at most once
+     * every 10 minutes, as one small file that's overwritten, never appended,
+     * with one warning beside it. The visitor's own details are never written.
+     */
+    public static function storageFailed(string $detail): void
+    {
+        $file = self::storageNoteFile();
+        if ($file === '') {
+            return;
+        }
+        $written = is_file($file) ? filemtime($file) : false;
+        if ($written !== false && $written > time() - self::STORAGE_NOTE_SECONDS) {
+            return;
+        }
+        $note = date('Y-m-d H:i:s') . ' ' . self::cut((string)preg_replace('/\s+/', ' ', $detail), 300);
+        @file_put_contents($file, $note . "\n", LOCK_EX);
+        trigger_error(
+            'User Tracking: a visit could not be recorded, so it was skipped and the page was served as normal. '
+            . 'Repair the table in Modules, Plugin Manager, User Tracking: Uninstall, then Install (the recorded visits are kept '
+            . 'unless Delete Visit Records on Uninstall? is true). ' . $note,
+            E_USER_WARNING
+        );
+    }
+
+    /** The note of the last visit that couldn't be recorded, in the logs folder; '' when there's no logs folder. */
+    public static function storageNoteFile(): string
+    {
+        $dir = defined('DIR_FS_LOGS') ? rtrim((string)DIR_FS_LOGS, '/\\') : '';
+        return ($dir !== '' && is_dir($dir)) ? $dir . '/' . self::STORAGE_NOTE : '';
     }
 
     /**
