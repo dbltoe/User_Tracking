@@ -10,7 +10,7 @@ User Tracking records every page view in your store and shows them under **Tools
 
 It's an encapsulated plugin: everything lives in `zc_plugins/UserTracking/`, and no Zen Cart or template file is edited.
 
-Version 3 is a rebuild of the long-running User Tracking add-on (Zen Cart Plugins Library listing 159, last released as v1.5.10 in 2021). It upgrades a v1.5.x store in place, keeping its settings, menu entries and recorded visits; see Moving from v1.5.x.
+Version 3 is a rebuild of the long-running User Tracking add-on, which mc12345678 maintained through v1.5.10 (Zen Cart Plugins Library listing 159, last released in 2021). It upgrades a v1.5.x store in place, keeping its settings, menu entries and recorded visits; see Moving from v1.5.x.
 
 ## Requirements
 
@@ -159,6 +159,7 @@ The table is `TABLE_USER_TRACKING` (`user_tracking` with your prefix); its key i
 - **Countries say the file is missing or can't be read**: check the path in Country Database File, and that you uploaded the unzipped `.mmdb`, not the `.gz` or a `.csv`.
 - **The table is large**: lower Keep Records For and turn on Purge Automatically?.
 - Anything else: look in your store's `logs/` folder for a `myDEBUG` file from the time it happened.
+- Questions are welcome in the support thread on the Zen Cart forum (https://www.zen-cart.com/threads/207579?page=1#post-1348475), which the Forum Thread button in Plugin Manager also opens.
 
 ## Uninstalling
 

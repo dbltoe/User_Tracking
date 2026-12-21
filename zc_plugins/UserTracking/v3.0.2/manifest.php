@@ -32,7 +32,7 @@ if (function_exists('zen_is_superuser') && defined('SUPERUSER_PROFILE')) {
     $utShowReadme = zen_is_superuser();
 }
 $utGithubUrl = 'https://github.com/dbltoe/User_Tracking';
-$utForumUrl = '';
+$utForumUrl = 'https://www.zen-cart.com/threads/207579?page=1#post-1348475';
 
 /*
  * The Settings button: Configuration > User Tracking, shown only once the
@@ -84,7 +84,7 @@ return [
     'pluginAuthor' => 'myZenCartZone.com (dbltoe)',
     // The Plugins Library listing (Plugin ID) of User Tracking.
     'pluginId' => 159,
-    'zcVersions' => ['v1.5.8', 'v2.0.0', 'v2.1.0', 'v2.2.0', 'v2.3.0', 'v3.0.0'],
+    'zcVersions' => ['v1.5.8', 'v2.0.0', 'v2.0.1', 'v2.0.2', 'v2.1.0', 'v2.1.1', 'v2.2.0', 'v2.2.1', 'v2.2.2', 'v2.2.3', 'v2.3.0', 'v3.0.0'],
     'changelog' => 'changelog.txt',
     'github_repo' => $utGithubUrl,
     'pluginGroups' => [],
