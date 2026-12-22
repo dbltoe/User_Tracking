@@ -390,7 +390,7 @@ $utReferrer = static function (string $url) use ($utH): string {
   <?= zen_draw_form('user_tracking_view', FILENAME_USER_TRACKING, '', 'get', 'class="form-inline ut-filters"') ?>
     <div class="form-group">
       <label class="ut-group" for="ut-date"><?= $utH(USER_TRACKING_DAY) ?></label>
-      <input type="date" class="form-control" id="ut-date" name="utdate" value="<?= $utH($utView['utdate']) ?>" max="<?= $utH(date('Y-m-d', $utNow)) ?>">
+      <input type="date" class="form-control" id="ut-date" name="utdate" value="<?= htmlspecialchars((string)$utView['utdate'], ENT_QUOTES, CHARSET) ?>" max="<?= $utH(date('Y-m-d', $utNow)) ?>">
     </div>
     <div class="form-group">
       <span class="ut-group"><?= $utH(USER_TRACKING_SPIDERS) ?></span>
@@ -416,7 +416,7 @@ $utReferrer = static function (string $url) use ($utH): string {
     </div>
     <div class="form-group">
       <label class="ut-group" for="ut-q"><?= $utH(USER_TRACKING_SEARCH) ?></label>
-      <input type="text" class="form-control" id="ut-q" name="utq" value="<?= $utH($utView['utq']) ?>" maxlength="100">
+      <input type="text" class="form-control" id="ut-q" name="utq" value="<?= htmlspecialchars((string)$utView['utq'], ENT_QUOTES, CHARSET) ?>" maxlength="100">
     </div>
 <?php
     $utFilterHtml = '';

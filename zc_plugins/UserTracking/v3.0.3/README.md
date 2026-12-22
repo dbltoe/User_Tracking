@@ -1,6 +1,6 @@
 # User Tracking
 
-Version 3.0.2 · Zen Cart 1.5.8 through 3.0.0 · PHP 7.4 through 8.5 · GPL v2 · by myZenCartZone.com (dbltoe)
+Version 3.0.3 · Zen Cart 1.5.8 through 3.0.0 · PHP 7.4 through 8.5 · GPL v2 · by myZenCartZone.com (dbltoe)
 
 Records every visit to your store, click by click: who came, where from, what they looked at, how long they stayed and what is in their cart now.
 
@@ -29,7 +29,7 @@ Once it's installed, a superuser can open this guide from the **ReadMe** button 
 
 ## Upgrading from 3.0.x
 
-Upload the new version's folder beside the old one, so both the old folder and `zc_plugins/UserTracking/v3.0.2/` are present, then in **Modules > Plugin Manager** select **User Tracking** and click **Upgrade**. Your settings and recorded visits are kept. Delete the old version folder afterwards.
+Upload the new version's folder beside the old one, so both the old folder and `zc_plugins/UserTracking/v3.0.3/` are present, then in **Modules > Plugin Manager** select **User Tracking** and click **Upgrade**. Your settings and recorded visits are kept. Delete the old version folder afterwards.
 
 ## Moving from v1.5.x
 
@@ -131,7 +131,7 @@ Visits are recorded when your template's `common/tpl_main_page.php` fires Zen Ca
 
 ## Translating
 
-The admin text is one array file: `zc_plugins/UserTracking/v3.0.2/admin/includes/languages/english/extra_definitions/lang.user_tracking.php`. Copy it to the same path under your language's folder name (for example `spanish`) and translate the values. Keep the final `return $define;` line. Any key you leave out falls back to English.
+The admin text is one array file: `zc_plugins/UserTracking/v3.0.3/admin/includes/languages/english/extra_definitions/lang.user_tracking.php`. Copy it to the same path under your language's folder name (for example `spanish`) and translate the values. Keep the final `return $define;` line. Any key you leave out falls back to English.
 
 ## For developers
 
@@ -178,7 +178,7 @@ This plugin is free. If it has saved you time or money, a donation is always wel
 
 ## Changelog
 
-See `CHANGELOG.md`. Version 3.0.2 replaces readme.html with this guide, opened from the ReadMe button in Plugin Manager.
+See `CHANGELOG.md`. Version 3.0.3 changes how two boxes on Tools > User Tracking escape their values; nothing changes in how the plugin works.
 
 ## License
 

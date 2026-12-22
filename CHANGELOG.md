@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.0.3 (2026-12-22)
+
+- On Tools > User Tracking, the date and search boxes now escape their values with PHP's own `htmlspecialchars()` call, written out where each value is printed. They were already escaped, through the page's helper; the output is the same, character for character. The Plugins Library's scan doesn't follow the helper and listed the two lines.
+- Nothing changes in how the plugin works, on the storefront or in the settings.
+
+Upgrading: put the v3.0.3 folder beside the old one and click **Upgrade** in Admin > Modules > Plugin Manager. Your settings and recorded visits are kept.
+
 ## v3.0.2 (2026-12-20)
 
 - Tested on Zen Cart 2.0.2, 2.1.1 and 2.2.3, which are now in the manifest's list of supported versions.
