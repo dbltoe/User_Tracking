@@ -74,7 +74,7 @@ $utLinks = '<div style="margin:10px 0 0;padding:0 0 0 ' . $utGap . '">'
     . '</div>';
 
 return [
-    'pluginVersion' => 'v3.0.3',
+    'pluginVersion' => 'v3.0.4',
     'pluginName' => 'User Tracking',
     'pluginDescription' =>
         'Records every visit to your store, click by click, and shows it under Tools > User Tracking: '

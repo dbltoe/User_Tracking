@@ -285,6 +285,9 @@ class UserTrackingCore
     /**
      * The insert-ready record, as $db->perform() takes it.
      *
+     * The text is bound as 'stringIgnoreNull': core binds a 'string' that holds
+     * the word NULL anywhere in it as SQL null, which these columns refuse.
+     *
      * @param array $r  customer_id, full_name, session_id, ip_address, time,
      *                  last_page_url, referer_url, page_desc, host, user_agent, is_admin
      * @return array
@@ -294,16 +297,16 @@ class UserTrackingCore
         $time = (int)($r['time'] ?? time());
         return [
             ['fieldName' => 'customer_id', 'value' => (int)($r['customer_id'] ?? 0), 'type' => 'integer'],
-            ['fieldName' => 'full_name', 'value' => self::cut((string)($r['full_name'] ?? ''), self::MAX_NAME), 'type' => 'string'],
-            ['fieldName' => 'session_id', 'value' => self::cut((string)($r['session_id'] ?? ''), self::MAX_SESSION), 'type' => 'string'],
-            ['fieldName' => 'ip_address', 'value' => self::cut((string)($r['ip_address'] ?? ''), self::MAX_IP), 'type' => 'string'],
+            ['fieldName' => 'full_name', 'value' => self::cut((string)($r['full_name'] ?? ''), self::MAX_NAME), 'type' => 'stringIgnoreNull'],
+            ['fieldName' => 'session_id', 'value' => self::cut((string)($r['session_id'] ?? ''), self::MAX_SESSION), 'type' => 'stringIgnoreNull'],
+            ['fieldName' => 'ip_address', 'value' => self::cut((string)($r['ip_address'] ?? ''), self::MAX_IP), 'type' => 'stringIgnoreNull'],
             ['fieldName' => 'time_entry', 'value' => $time, 'type' => 'integer'],
             ['fieldName' => 'time_last_click', 'value' => $time, 'type' => 'integer'],
-            ['fieldName' => 'last_page_url', 'value' => self::cut((string)($r['last_page_url'] ?? ''), self::MAX_URL), 'type' => 'string'],
-            ['fieldName' => 'referer_url', 'value' => self::cut((string)($r['referer_url'] ?? ''), self::MAX_URL), 'type' => 'string'],
-            ['fieldName' => 'page_desc', 'value' => self::cut((string)($r['page_desc'] ?? ''), self::MAX_DESC), 'type' => 'string'],
-            ['fieldName' => 'customers_host_address', 'value' => self::cut((string)($r['host'] ?? ''), self::MAX_HOST), 'type' => 'string'],
-            ['fieldName' => 'user_agent', 'value' => self::cut((string)($r['user_agent'] ?? ''), self::MAX_AGENT), 'type' => 'string'],
+            ['fieldName' => 'last_page_url', 'value' => self::cut((string)($r['last_page_url'] ?? ''), self::MAX_URL), 'type' => 'stringIgnoreNull'],
+            ['fieldName' => 'referer_url', 'value' => self::cut((string)($r['referer_url'] ?? ''), self::MAX_URL), 'type' => 'stringIgnoreNull'],
+            ['fieldName' => 'page_desc', 'value' => self::cut((string)($r['page_desc'] ?? ''), self::MAX_DESC), 'type' => 'stringIgnoreNull'],
+            ['fieldName' => 'customers_host_address', 'value' => self::cut((string)($r['host'] ?? ''), self::MAX_HOST), 'type' => 'stringIgnoreNull'],
+            ['fieldName' => 'user_agent', 'value' => self::cut((string)($r['user_agent'] ?? ''), self::MAX_AGENT), 'type' => 'stringIgnoreNull'],
             ['fieldName' => 'is_admin', 'value' => empty($r['is_admin']) ? 0 : 1, 'type' => 'integer'],
         ];
     }

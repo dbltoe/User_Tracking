@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.0.4 (2026-12-28)
+
+- Fixed: a visit wasn't recorded when its page address, referrer, browser name or other recorded text held the word NULL in capitals, and it left an error in the logs folder. Zen Cart's database class saves such text as a null value (no value at all), which the visits table refuses. The text is now saved as it arrived.
+- Nothing else changes on the storefront, in Tools > User Tracking or in the settings.
+
+Upgrading: put the v3.0.4 folder beside the old one and click **Upgrade** in Admin > Modules > Plugin Manager. Your settings and recorded visits are kept.
+
 ## v3.0.3 (2026-12-22)
 
 - On Tools > User Tracking, the date and search boxes now escape their values with PHP's own `htmlspecialchars()` call, written out where each value is printed. They were already escaped, through the page's helper; the output is the same, character for character. The Plugins Library's scan doesn't follow the helper and listed the two lines.
